@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunitha Chicken Center - Premium Fresh Chicken</title>
+    
+    <!-- SEO Optimization -->
+    <meta name="description" content="Sunitha Chicken Center offers the highest quality, quantity, and freshest chicken in Redlawada, Nekkonda, Warangal. Owned and operated by Prop. Gangadhar. Order online for skin or skinless chicken.">
+    <meta name="keywords" content="Sunitha Chicken Center, Fresh Chicken, Redlawada, Nekkonda, Warangal, Gangadhar Chicken Shop, Chicken Near Me, Skin Chicken, Skinless Chicken">
+    
+    <!-- Google Fonts (Optional but lightweight) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Premium Stylesheet -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="root">
+        <!-- Hero / Header Section -->
+        <header className="hero-section" class="hero-section">
+            <div class="proprietor-badge fade-in">
+                <i class="fa-solid fa-user-tie"></i> Prop: Gangadhar
+            </div>
+            
+            <div>
+                <img src="/static/images/logo.png" alt="Sunitha Chicken Center" class="shop-logo fade-in" />
+            </div>
+            
+            <h1 class="shop-title fade-in">Sunitha Chicken Center</h1>
+            
+            <div class="tagline-container fade-in">
+                <div class="tagline-item">
+                    <i class="fa-solid fa-shield-halved"></i> 100% Quality
+                </div>
+                <div class="tagline-item">
+                    <i class="fa-solid fa-weight-scale"></i> Exact Quantity
+                </div>
+                <div class="tagline-item">
+                    <i class="fa-solid fa-droplet"></i> Freshness Assured
+                </div>
+            </div>
+
+            <div class="location-text fade-in">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Only Store Location: <strong>Redlawada, Nekkonda, Warangal</strong></span>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tab-container fade-in">
+            <button id="tab-shop-btn" class="tab-btn active">
+                <i class="fa-solid fa-store"></i> Order Chicken
+            </button>
+            <button id="tab-admin-btn" class="tab-btn">
+                <i class="fa-solid fa-user-gear"></i> Owner Dashboard
+            </button>
+        </div>
+
+        <!-- Main Content Area -->
+        <main class="main-content fade-in">
+            
+            <!-- 1. SHOPPING VIEW -->
+            <section id="shop-view">
+                <div class="ordering-grid">
+                    
+                    <!-- Left Column: Selection -->
+                    <div>
+                        <h2 style="margin-bottom: 1.5rem; color: #ffffff; font-size: 1.5rem;">
+                            <i class="fa-solid fa-utensils" style="color: var(--accent-red); margin-right: 0.5rem;"></i>
+                            Choose Chicken Type
+                        </h2>
+                        
+                        <div class="products-container" id="products-list">
+                            <!-- Cards populated dynamically by JS, fallbacks provided for offline/safety -->
+                            <div class="product-card glass-panel" id="card-skinless" data-type="skinless">
+                                <div class="product-image-container">
+                                    <img src="/static/images/chicken_skinless.png" alt="Premium Chicken (Skinless)" class="product-img" />
+                                    <span class="product-badge">
+                                        <i class="fa-solid fa-certificate"></i> 100% Fresh
+                                    </span>
+                                </div>
+                                <div class="product-info">
+                                    <h3 class="product-title">Premium Chicken (Skinless)</h3>
+                                    <div class="product-price">
+                                        ₹280 <span style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 400;">/ kg</span>
+                                    </div>
+                                    <p style="font-size: 0.85rem;">100% skinless, lean, and clean chicken cuts. Extremely fresh and healthy, perfect for high-protein diets, curries, and tandoori.</p>
+                                </div>
+                            </div>
+
+                            <div class="product-card glass-panel" id="card-skin" data-type="skin">
+                                <div class="product-image-container">
+                                    <img src="/static/images/chicken_skin.png" alt="Fresh Chicken (With Skin)" class="product-img" />
+                                    <span class="product-badge">
+                                        <i class="fa-solid fa-certificate"></i> 100% Fresh
+                                    </span>
+                                </div>
+                                <div class="product-info">
+                                    <h3 class="product-title">Fresh Chicken (With Skin)</h3>
+                                    <div class="product-price">
+                                        ₹240 <span style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 400;">/ kg</span>
+                                    </div>
+                                    <p style="font-size: 0.85rem;">Perfectly cleaned fresh farm chicken with natural skin intact. Tender and juicy, ideal for traditional curries, roasts, and deep frying.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Weight Configurator -->
+                        <div class="config-section glass-panel">
+                            <div class="config-title">
+                                <span>Select Desired Weight:</span>
+                                <span id="weight-display" style="color: var(--accent-red); font-weight: 700;">1.0 kg</span>
+                            </div>
+
+                            <!-- Weight preset buttons -->
+                            <div class="weight-preset-container" id="preset-container">
+                                <button type="button" class="preset-btn" data-val="0.5">0.5 kg</button>
+                                <button type="button" class="preset-btn active" data-val="1.0">1.0 kg</button>
+                                <button type="button" class="preset-btn" data-val="1.5">1.5 kg</button>
+                                <button type="button" class="preset-btn" data-val="2.0">2.0 kg</button>
+                                <button type="button" class="preset-btn" data-val="5.0">5.0 kg</button>
+                            </div>
+
+                            <!-- Weight Custom Slider -->
+                            <div class="slider-container">
+                                <input 
+                                    type="range" 
+                                    min="0.5" 
+                                    max="10.0" 
+                                    step="0.5" 
+                                    value="1.0" 
+                                    id="weight-slider"
+                                    class="weight-slider"
+                                />
+                                <div class="slider-labels">
+                                    <span>0.5 kg</span>
+                                    <span>2.5 kg</span>
+                                    <span>5.0 kg</span>
+                                    <span>7.5 kg</span>
+                                    <span>10.0 kg</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Summary & Checkout Form -->
+                    <div class="summary-card glass-panel">
+                        <h3 class="summary-heading">
+                            <i class="fa-solid fa-file-invoice-dollar" style="margin-right: 0.5rem; color: var(--accent-gold);"></i>
+                            Checkout Details
+                        </h3>
+
+                        <div class="summary-row">
+                            <span>Chicken Preference:</span>
+                            <strong id="summary-pref">Skinless Chicken</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Quantity:</span>
+                            <strong id="summary-qty">1.0 kg</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Rate:</span>
+                            <strong id="summary-rate">₹280 / kg</strong>
+                        </div>
+                        
+                        <div class="summary-row total">
+                            <span>Total Price:</span>
+                            <span id="summary-total">₹280.00</span>
+                        </div>
+
+                        <!-- Error notification -->
+                        <div id="error-alert" style="display: none; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171; padding: 0.75rem; borderRadius: 8px; fontSize: 0.85rem; marginBottom: 1.25rem;">
+                            <i class="fa-solid fa-triangle-exclamation" style="margin-right: 0.5rem;"></i>
+                            <span id="error-msg"></span>
+                        </div>
+
+                        <!-- Order Submission Form -->
+                        <form id="checkout-form" class="checkout-form">
+                            <div class="form-group">
+                                <label for="fullName">Your Full Name</label>
+                                <input 
+                                    id="fullName"
+                                    type="text" 
+                                    required
+                                    class="form-input" 
+                                    placeholder="Enter full name"
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phoneNumber">Mobile Number</label>
+                                <input 
+                                    id="phoneNumber"
+                                    type="tel" 
+                                    required
+                                    class="form-input" 
+                                    placeholder="Enter 10-digit number"
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address">Delivery / Shop Pickup Address</label>
+                                <textarea 
+                                    id="address"
+                                    required
+                                    class="form-input" 
+                                    placeholder="Enter house no, landmark, village area in Redlawada"
+                                ></textarea>
+                            </div>
+
+                            <button type="submit" id="submit-btn" class="order-submit-btn">
+                                <i class="fa-solid fa-paper-plane"></i> Confirm Order
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. SUCCESS CONFIRMATION VIEW (Hidden by default) -->
+            <section id="success-view" style="display: none;">
+                <div class="success-card glass-panel fade-in">
+                    <div class="success-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <h2 class="success-title">Order Placed Successfully!</h2>
+                    <p class="success-desc">Thank you for ordering from Sunitha Chicken Center. Gangadhar is preparing your fresh order right now.</p>
+                    
+                    <div class="success-details">
+                        <div class="success-detail-row">
+                            <span>Order Number:</span>
+                            <strong id="success-id">#12</strong>
+                        </div>
+                        <div class="success-detail-row">
+                            <span>Customer Name:</span>
+                            <span id="success-name">Ram Babu</span>
+                        </div>
+                        <div class="success-detail-row">
+                            <span>Product:</span>
+                            <span id="success-prod">Premium Chicken (Skinless)</span>
+                        </div>
+                        <div class="success-detail-row">
+                            <span>Weight (Quantity):</span>
+                            <span id="success-qty">2.5 kg</span>
+                        </div>
+                        <div class="success-detail-row">
+                            <span>Total Amount:</span>
+                            <strong id="success-total">₹700.00</strong>
+                        </div>
+                    </div>
+                    
+                    <button class="order-submit-btn" id="success-reset-btn" style="width: 100%;">
+                        <i class="fa-solid fa-rotate-left"></i> Order More Fresh Chicken
+                    </button>
+                </div>
+            </section>
+
+            <!-- 3. OWNER ADMIN LOGIN VIEW (Hidden by default) -->
+            <section id="admin-login-view" style="display: none;">
+                <div class="login-overlay glass-panel fade-in">
+                    <div class="login-icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h2 style="color: #ffffff; margin-bottom: 0.5rem; font-size: 1.5rem;">Proprietor Authorization</h2>
+                    <p style="font-size: 0.85rem; margin-bottom: 2rem;">Verify credentials to view customer details and manage incoming chicken orders.</p>
+                    
+                    <div id="login-error-alert" style="display: none; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171; padding: 0.75rem; border-radius: 8px; font-size: 0.85rem; margin-bottom: 1.25rem; width: 100%;">
+                        Invalid Proprietor PIN! Please check with Gangadhar.
+                    </div>
+
+                    <form id="admin-login-form" style="width: 100%; display: flex; flex-direction: column; gap: 1rem;">
+                        <div class="form-group" style="text-align: left;">
+                            <label for="ownerPin">Enter Dashboard PIN</label>
+                            <input 
+                                id="ownerPin"
+                                type="password" 
+                                required
+                                class="form-input" 
+                                placeholder="Enter passcode (PIN: 9999)"
+                                style="text-align: center; font-size: 1.2rem; letter-spacing: 0.2em;"
+                            />
+                        </div>
+                        <button type="submit" class="order-submit-btn" style="background: var(--accent-gold); color: #000000; box-shadow: 0 4px 15px var(--accent-gold-glow);">
+                            <i class="fa-solid fa-unlock-keyhole"></i> Access Orders Log
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 4. OWNER ADMIN PANEL (Hidden by default) -->
+            <section id="admin-dashboard-view" style="display: none;">
+                <div class="admin-card glass-panel fade-in">
+                    <div class="admin-header">
+                        <div class="admin-header-title">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <div>
+                                <h2 style="color: #ffffff; font-size: 1.6rem;">Proprietor Management Portal</h2>
+                                <p style="font-size: 0.8rem;">Sunitha Chicken Center &bull; Redlawada</p>
+                            </div>
+                        </div>
+                        <button class="btn-secondary" id="admin-logout-btn">
+                            <i class="fa-solid fa-right-from-bracket"></i> Lock Panel
+                        </button>
+                    </div>
+
+                    <!-- Stats widgets -->
+                    <div class="admin-stats-grid">
+                        <div class="stat-box glass-panel">
+                            <div class="stat-icon pending">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>
+                            <div>
+                                <div class="stat-value" id="stats-pending">0</div>
+                                <div class="stat-label">Pending Orders</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-box glass-panel">
+                            <div class="stat-icon completed">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <div>
+                                <div class="stat-value" id="stats-completed">0</div>
+                                <div class="stat-label">Completed Orders</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-box glass-panel">
+                            <div class="stat-icon delivered">
+                                <i class="fa-solid fa-truck"></i>
+                            </div>
+                            <div>
+                                <div class="stat-value" id="stats-delivered">0</div>
+                                <div class="stat-label">Delivered Orders</div>
+                            </div>
+                        </div>
+
+                        <div class="stat-box glass-panel">
+                            <div class="stat-icon revenue">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <div>
+                                <div class="stat-value" id="stats-revenue">₹0.00</div>
+                                <div class="stat-label">Total Completed Revenue</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search -->
+                    <div class="admin-search-bar">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input 
+                            type="text" 
+                            id="admin-search"
+                            class="admin-search-input" 
+                            placeholder="Search by customer name, phone, address, status, or chicken type..."
+                        />
+                    </div>
+
+                    <!-- Live Orders Ledger -->
+                    <h3 style="color: #ffffff; font-size: 1.2rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <i class="fa-solid fa-clipboard-list" style="color: var(--accent-gold);"></i>
+                        Orders Ledger
+                    </h3>
+
+                    <div class="orders-table-wrapper">
+                        <table class="orders-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer & Contact</th>
+                                    <th>Delivery/Shop Address</th>
+                                    <th>Product Preference</th>
+                                    <th>Weight (Qty)</th>
+                                    <th>Total Price</th>
+                                    <th>Order Status</th>
+                                    <th>Control Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-tbody">
+                                <!-- Populated dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="footer-section">
+            <div class="footer-logo">Sunitha Chicken Center</div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                High Quality Assured &bull; Fresh Daily Cuts &bull; Exact Weight
+            </p>
+            <div class="footer-copy">
+                &copy; 2026 Sunitha Chicken Center. All Rights Reserved. Proprietor: Gangadhar.
+            </div>
+        </footer>
+    </div>
+
+    <!-- Direct High-Performance Vanilla JS Controller -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
